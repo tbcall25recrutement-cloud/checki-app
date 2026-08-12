@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checki - IP & Domain Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Checki</h1>
+            <p class="subtitle">Vérifiez vos IPs et Domaines en un clic</p>
+        </header>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <textarea id="hostInput" placeholder="Entrez vos IPs ou domaines (un par ligne)&#10;Exemple:&#10;192.168.1.1&#10;google.com&#10;8.8.8.8&#10;github.com"></textarea>
+            <div class="button-group">
+                <button id="checkBtn" class="btn-primary">🚀 Vérifier</button>
+                <button id="clearBtn" class="btn-secondary">🗑️ Effacer</button>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div id="progressContainer" style="display:none;">
+            <div id="progressBar"></div>
+            <div id="progressText">0%</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" id="stats" style="display:none;">
+            <div class="stat-card total">
+                <span id="total">0</span>
+                <div class="label">Total</div>
+            </div>
+            <div class="stat-card online">
+                <span id="online">0</span>
+                <div class="label">✅ En ligne</div>
+            </div>
+            <div class="stat-card offline">
+                <span id="offline">0</span>
+                <div class="label">❌ Hors ligne</div>
+            </div>
+            <div class="stat-card percentage">
+                <span id="percentage">0%</span>
+                <div class="label">📊 Disponibilité</div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions" id="actions" style="display:none;">
+            <button id="exportBtn" class="btn-success">📥 Exporter CSV</button>
+            <button id="historyBtn" class="btn-info">📜 Historique</button>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <div class="placeholder">📋 Les résultats apparaîtront ici</div>
+        </div>
+
+        <!-- History Modal -->
+        <div id="historyModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📜 Historique des checks</h2>
+                <div id="historyList"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>App by Sahbi ❤️ | Checki v2.0</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
